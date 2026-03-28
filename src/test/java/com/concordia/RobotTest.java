@@ -111,6 +111,22 @@ class RobotTest {
     }
 
     @Test
+    void moveGuardPreventsCrossingBoundaryWhenFacingOutward() {
+        Robot r = new Robot(3);
+        r.setPenDown(true);
+        r.move(2);
+
+        assertEquals(0, r.getX());
+        assertEquals(2, r.getY());
+
+        r.move(1);
+
+        assertEquals(0, r.getX());
+        assertEquals(2, r.getY());
+        assertEquals(1, r.getFloor()[2][0]);
+    }
+
+    @Test
     void turnLeftAndRightCoversAllDirections() {
         Robot r = new Robot(2);
         for (int i = 0; i < 4; i++) r.turnRight();
