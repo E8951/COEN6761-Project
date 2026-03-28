@@ -327,4 +327,13 @@ class RobotControllerAssignmentTest {
         // Replay should not crash
         assertDoesNotThrow(() -> controller.execute("H"), "H (history replay) should not throw");
     }
+
+    @Test
+void execute_negativeMoveCommand_shouldThrowException() {
+    RobotController controller = new RobotController(10);
+
+    assertThrows(IllegalArgumentException.class, () -> {
+        controller.execute("M -3");
+    });
+ }
 }
